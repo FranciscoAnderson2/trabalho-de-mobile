@@ -30,32 +30,33 @@ public class MainActivity extends AppCompatActivity {
     private Spinner spinnerCategoria, spinnerDificuldade, spinnerQuantidade;
     private Button btnIniciar, btnSincronizar, btnHistorico;
     private ProgressBar progressBar;
-
+    
     private ExecutorService executorSegundoPlano;
     private Handler handlerPrincipal;
     private AvisoReceiver avisoReceiver;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) { 
         androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState); 
         setContentView(R.layout.activity_main);
 
-        // Inicializa concorrência e o receptor de avisos
-        executorSegundoPlano = Executors.newSingleThreadExecutor();
+        // Nessa parte a gente liga esses três componentes na memória para que o app consiga usá-los logo em seguida.
+        executorSegundoPlano = Executors.newSingleThreadExecutor(); 
         handlerPrincipal = new Handler(Looper.getMainLooper());
         avisoReceiver = new AvisoReceiver();
 
-        // Vincula os componentes visuais do XML
-        editNome = findViewById(R.id.editNome);
+        // Aqui nós usamos o findViewById para fazer a ponte entre a interface visual e o código Java
+        editNome = findViewById(R.id.editNome); 
         spinnerCategoria = findViewById(R.id.spinnerCategoria);
-        spinnerDificuldade = findViewById(R.id.spinnerDificuldade);
+        spinnerDificuldade = findViewById(R.id.spinnerDificuldade); 
         spinnerQuantidade = findViewById(R.id.spinnerQuantidade);
         btnIniciar = findViewById(R.id.btnIniciar);
         btnSincronizar = findViewById(R.id.btnSincronizar);
         btnHistorico = findViewById(R.id.btnHistorico);
         progressBar = findViewById(R.id.progressBar);
 
+        // chama os dois métodos abaixo para preencher as caixinhas e ativar os cliques dos botões.
         configurarSpinners();
         configurarBotoes();
     }
@@ -119,9 +120,9 @@ public class MainActivity extends AppCompatActivity {
         progressBar.setVisibility(View.VISIBLE);
         btnIniciar.setEnabled(false);
 
-        // Converte as opções do spinner para parâmetros da API
+        // Aqui, pegamos o que ele escolheu nos spinners e convertemos para os códigos e termos em inglês que a API exige para buscar as perguntas.
         final int quantidade = Integer.parseInt(spinnerQuantidade.getSelectedItem().toString());
-
+        
         String categoriaSelecionada = spinnerCategoria.getSelectedItem().toString();
         String idCategoria = "";
         if (categoriaSelecionada.equals("Conhecimentos Gerais")) idCategoria = "9";

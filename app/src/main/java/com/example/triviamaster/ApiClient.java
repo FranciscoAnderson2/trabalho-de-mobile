@@ -17,7 +17,7 @@ public class ApiClient {
     // Método que faz o GET na API pública Open Trivia DB
     public static List<Pergunta> buscarPerguntas(int quantidade, String idCategoria, String dificuldade) throws Exception {
         // Monta a URL dinâmica com os parâmetros configurados pelo jogador
-        String enderecoUrl = "https://opentdb.com/api.php?type=multiple&amount=" + quantidade;
+        String enderecoUrl = "https://opentdb.com/api.php?type=multiple&amount=" + quantidade; 
 
         if (idCategoria != null && !idCategoria.isEmpty()) {
             enderecoUrl += "&category=" + idCategoria;
@@ -57,19 +57,19 @@ public class ApiClient {
         JSONArray resultados = jsonResposta.getJSONArray("results");
         List<Pergunta> listaDePerguntas = new ArrayList<>();
 
-        for (int indice = 0; indice < resultados.length(); indice++) {
-            JSONObject questaoJson = resultados.getJSONObject(indice);
-            String textoPergunta = questaoJson.getString("question");
-            String respostaCorreta = questaoJson.getString("correct_answer");
+        for (int indice = 0; indice < resultados.length(); indice++) { 
+            JSONObject questaoJson = resultados.getJSONObject(indice);  // Pega o JSON
+            String textoPergunta = questaoJson.getString("question"); // Pega a pergunta
+            String respostaCorreta = questaoJson.getString("correct_answer"); // Pega a resposta correta
 
-            JSONArray alternativasIncorretas = questaoJson.getJSONArray("incorrect_answers");
-            List<String> opcoes = new ArrayList<>();
-            opcoes.add(respostaCorreta);
+            JSONArray alternativasIncorretas = questaoJson.getJSONArray("incorrect_answers"); // Pega as respostas incorretas
+            List<String> opcoes = new ArrayList<>(); // Adiciona as respostas na lista
+            opcoes.add(respostaCorreta); // Adiciona a resposta correta
             for (int indiceIncorreta = 0; indiceIncorreta < alternativasIncorretas.length(); indiceIncorreta++) {
-                opcoes.add(alternativasIncorretas.getString(indiceIncorreta));
+                opcoes.add(alternativasIncorretas.getString(indiceIncorreta)); // Adiciona as respostas incorretas
             }
 
-            listaDePerguntas.add(new Pergunta(textoPergunta, respostaCorreta, opcoes));
+            listaDePerguntas.add(new Pergunta(textoPergunta, respostaCorreta, opcoes)); // Adiciona a pergunta na lista
         }
 
         return listaDePerguntas;
